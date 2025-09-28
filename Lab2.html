@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹사이트 첫 방문자 환영</title>
+</head>
+<body>
+    <h1>Hayoung's Homepage!</h1>
+    <p>새로고침을 해도 환영 메시지가 뜨지 않죠??</p>
+    <p>첫 방문이 아니지만 환영 메시지를 받고 싶다면 쿠키를 삭제해주세요!</p>
+
+    <script>
+        const hasVisited = localStorage.getItem('hasVisited');
+
+        console.log("현재 접속 중인 페이지의 경로:", location.pathname);
+        
+        if (!hasVisited) {
+            alert("환영합니다! 처음 방문해주셨네요 😊");
+
+            localStorage.setItem('hasVisited', 'true');
+            console.log("개발자 도구(F12) → Application → Local Storage → hasVisited 항목에서 저장 여부를 확인할 수 있습니다.");
+        }
+    </script>
+</body>
+</html>
