@@ -1,19 +1,71 @@
 {
-    "students": [
-      { "id": 1, "name": "Jerry", "age": 20 },
-      { "id": 2, "name": "Tom", "age": 18 },
-      { "id": 3, "name": "Hayoung", "age": 21 },
-      { "id": 4, "name": "하림", "age": 26 },
-      { "id": 5, "name": "하율", "age": 24 },
-      { "id": 6, "name": "선미", "age": 57 },
-      { "id": 7, "name": "행원", "age": 57 }
-    ],
-    "courses": [
-      { "id": 1, "cname": "Open source studio", "credit": 3 },
-      { "id": 2, "cname": "Programming studio", "credit": 2 },
-      { "id": 3, "cname": "Computer Architecture", "credit": 3 },
-      { "id": 4, "cname": "Discrete Mathematics", "credit": 3 },
-      { "id": 5, "cname": "Linear Mathematics", "credit": 3 },
-      { "id": 5, "cname": "Web service development", "credit": 3 }
-    ]
+  "students": [
+    {
+      "id": "1",
+      "name": "Jerry",
+      "age": 20
+    },
+    {
+      "id": "2",
+      "name": "Tom",
+      "age": 18
+    },
+    {
+      "id": "3",
+      "name": "Hayoung",
+      "age": 21
+    },
+    {
+      "id": "4",
+      "name": "하림",
+      "age": 26
+    },
+    {
+      "id": "5",
+      "name": "하율",
+      "age": 24
+    },
+    {
+      "id": "6",
+      "name": "선미",
+      "age": 57
+    },
+    {
+      "id": "7",
+      "name": "행원",
+      "age": 57
+    }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "cname": "Open source studio",
+      "credit": 3
+    },
+    {
+      "id": "2",
+      "cname": "Programming studio",
+      "credit": 2
+    },
+    {
+      "id": "3",
+      "cname": "Computer Architecture",
+      "credit": 3
+    },
+    {
+      "id": "4",
+      "cname": "Discrete Mathematics",
+      "credit": 3
+    },
+    {
+      "id": "5",
+      "cname": "Linear Mathematics",
+      "credit": 3
+    },
+    {
+      "id": "5",
+      "cname": "Web service development",
+      "credit": 3
+    }
+  ]
 }
