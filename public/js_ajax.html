@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student CRUD</title>
+<script>
+    window.onload = function () {
+        let getBtn = document.getElementById("getBtn");
+        let addBtn = document.getElementById("addBtn");
+        getBtn.addEventListener("click", getList);
+        addBtn.addEventListener("click", postData);
+    }
+    
+    function getList(){
+        let contents = document.getElementById("contents");
+        const xhr = new XMLHttpRequest(); // 서버와 통신하는 객체 생성.
+        xhr.open("GET", "http://localhost:3000/students"); // 특정 url에 데이터 요청.
+        xhr.setRequestHeader("content-type", "application/json; charset=UTF-8"); // 요청 헤더의 데이터를 json 형식으로 설정.
+        xhr.send();
+        xhr.onload = () => {
+        	if (xhr.status === 200) {
+                const students = JSON.parse(xhr.responseText); // 서버가 보낸 json형태의 텍스트를 js객체로 변환하여 students에 저장.
+                const list = document.getElementById("list"); 
+                list.innerHTML = makeList(students);
+            }
+        };
+    }
+
+    function makeList(data) {
+        let str = "";
+        for (let key in data) {
+            str += "<li>" + data[key].name + " (" + data[key].age + ") " +
+                `<button onclick="updateData(${data[key].id})">수정</button>` +
+                `<button onclick="deleteData(${data[key].id})">삭제</button>` +
+                "</li>";
+        } // data배열에 있는 각 학생의 이름, 나이를 수정 삭제할 수 있도록 버튼을 만듦.
+        return str;
+    }
+      
+	function postData(){
+    	let contents = document.getElementById("contents");
+        let name = document.getElementById("name");
+        let age = document.getElementById("age");
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", "http://localhost:3000/students");
+        xhr.setRequestHeader("content-type", "application/json; charset=UTF-8");
+        const data = {name: name.value, age: age.value}; // 서버에 보낼 데이터 형식
+        
+        xhr.send(JSON.stringify(data)); // data 객체를 json 문자열로 변환해서 서버에 전송.
+        xhr.onload = () => {
+        	if (xhr.status === 201) {
+           		name.value = "";
+                age.value = "";
+                getList(); // 전체 목록을 불러와서 화면 새로고침.
+            }
+        };
+
+    }
+
+    function updateData(id){
+        let newName = prompt("Enter new name:");
+        let newAge = prompt("Enter new age:");
+
+        if(newName && newAge){
+            const xhr = new XMLHttpRequest();
+            xhr.open("PUT", "http://localhost:3000/students/" + id);
+            xhr.setRequestHeader("content-type", "application/json; charset=UTF-8");
+
+            const data = {name: newName, age: newAge};
+
+            xhr.send(JSON.stringify(data));
+            xhr.onload = () => {
+                if (xhr.status === 200) {
+                    getList();
+                }
+            };
+        }
+    }
+
+    function deleteData(id) {
+        const xhr = new XMLHttpRequest();
+        xhr.open("DELETE", "http://localhost:3000/students/" + id);
+        xhr.onload = () => {
+            if (xhr.status === 200) {
+                getList();
+            }
+        };
+        xhr.send();
+    }
+
+</script>
+</head>
+<body>
+
+<button id="getBtn">학생데이터 가져오기</button><br>
+<input type="text" id="name" placeholder="name">
+<input type="text" id="age" placeholder="age">
+<button id="addBtn">학생데이터 추가</button>
+<p id="contents"></p>
+<ul id="list"></ul>
+
+</body>
+</html>
