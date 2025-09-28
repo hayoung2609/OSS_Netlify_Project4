@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+<script>
+	window.onload = function(){
+      
+      function getList(){
+          // fetch or XMLHttpRequest object 
+          fetch("https://jsonplaceholder.typicode.com/users")
+          .then(response => response.json())
+          .then(data => {
+          	const userList = document.getElementById("userList");
+            userList.innerHTML = "";
+            data.forEach(user => {
+            	const li = document.createElement("li");
+                // user.name + ' (' + user.email + ')'
+                li.textContent = `${user.id}. ${user.name} (${user.email})`;
+                userList.appendChild(li);
+            });
+          })
+          . catch(error => console.error("에러 발생:", error));
+      };
+      
+      const list = document.getElementById("list");
+      document.getElementById("btnList").addEventListener("click", getList);
+      
+    }
+</script>
+</head>
+<body>
+
+<button id="btnList">Get Data</button>
+<ul id="userList"></ul>
+
+</body>
+</html>
