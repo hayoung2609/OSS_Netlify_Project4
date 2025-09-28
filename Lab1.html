@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>카운트 업 & 중지하기</title>
+</head>
+<body>
+
+    <p id="numberDisplay">0</p>
+    <button id="startBtn">시작</button>
+    <button id="stopBtn">중지</button>
+
+    <script>
+        let count = 0;
+        let intervalId;
+
+        const numberDisplay = document.getElementById('numberDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+
+        startBtn.addEventListener('click', () => {
+            if (!intervalId) { 
+                intervalId = setInterval(() => {
+                    count++;
+                    numberDisplay.textContent = count;
+                }, 1000); // setInterval()는 고유한 숫자 id를 반환함
+            }
+        });
+
+        stopBtn.addEventListener('click', () => {
+            clearInterval(intervalId); // clearInterval()은 반환값이 없음
+            intervalId = null; 
+        });
+    </script>
+
+</body>
+</html>
